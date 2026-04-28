@@ -1,0 +1,14 @@
+app = "my-proxy-app"
+
+[build]
+  builder = "paketobuildpacks/builder:base"
+
+[env]
+  TARGET_DOMAIN = "https://example.com"
+
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 443
